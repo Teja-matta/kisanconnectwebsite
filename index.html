@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Connect - Digital Agriculture Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Kisan<span>Connect</span></div>
+        
+        <nav class="navbar" id="navbar">
+            <button class="nav-btn active" onclick="switchCategory('home', this)">🏠 Home</button>
+            <button class="nav-btn" onclick="switchCategory('vegetables', this)">🥦 Vegetables</button>
+            <button class="nav-btn" onclick="switchCategory('grains', this)">🌾 Grains</button>
+            <button class="nav-btn" onclick="switchCategory('spices', this)">🌶️ Spices</button>
+            <button class="nav-btn" onclick="switchCategory('greens', this)">🥬 Greens</button>
+            <button class="nav-btn" onclick="switchCategory('fruits', this)">🍎 Fruits</button>
+            <button class="nav-btn" onclick="switchCategory('milk', this)">🥛 Milk Products</button>
+            <button class="nav-btn" onclick="switchCategory('pesticides', this)">🧪 Pesticides</button>
+            <button class="nav-btn" onclick="switchCategory('oils', this)">🛢️ Oils</button>
+            <button class="nav-btn" onclick="switchCategory('contact', this)">☎️ Contact</button>
+            <button class="nav-btn" onclick="switchCategory('Feedback', this)">⭐ Feedback</button>
+            <button class="nav-btn" onclick="switchCategory('location', this)">📍 Location</button>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search products..." onkeyup="handleSearch()">
+        </div>
+
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Cart <span id="cartCount" class="cart-count">0</span>
+        </button>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stat-card">
+            <h3 id="statFarmers">1,250+</h3>
+            <p>Active Farmers</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="statProducts">450+</h3>
+            <p>Fresh Products</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="statOrders">8,900+</h3>
+            <p>Successful Deliveries</p>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Direct Farm Fresh Products to Your Doorstep</h1>
+        <p><h3>Empowering Farmers with AI & Digital Commerce</h3></p>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="homeVideoSection">
+        <video id="homeVideo" class="home-video" autoplay loop playsinline controls>
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        <h1 id="category-title"> Fresh Vegetables</h1>
+        <p class="subtitle">Directly sourced from verified local farmers</p>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="product-grid">
+            <!-- Dynamic JavaScript content renders here -->
+        </div>
+
+        <!-- Cart Section -->
+        <div id="cartSection" class="cart-section">
+            <h2>Your Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="total-row">
+                <span>Total Amount:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button id="orderNowBtn" type="button" class="order-btn">Order Now</button>
+            <button id="continueShoppingBtn" type="button" class="order-btn secondary-btn">Continue Shopping</button>
+            <form class="checkout-form" onsubmit="handleCheckout(event)">
+                <input type="text" placeholder="Full Name" required>
+                <input type="tel" placeholder="Mobile Number" required>
+                <input type="text" placeholder="Delivery Address" required>
+                <div class="payment-options">
+                    <button type="button" class="payment-btn">💳 Credit/Debit Card</button>
+                    <button type="button" class="payment-btn">🧾 UPI</button>
+                    <button type="button" class="payment-btn">👛 Wallet</button>
+                </div>
+                <button type="submit" class="order-btn">Pay Online Now</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
